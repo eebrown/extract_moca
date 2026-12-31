@@ -18,14 +18,14 @@ ocr_moca_pdf <- function(filename) {
 }
 
 extract_moca_version <- function(ocr_moca) {
-  version_str <- substr(ocr, gregexpr("Version", ocr)[[1]][[1]], gregexpr("Version", ocr)[[1]][[1]]+27)
+  version_str <- substr(ocr_moca, gregexpr("Version", ocr_moca)[[1]][[1]], gregexpr("Version", ocr_moca)[[1]][[1]]+27)
   version <- substr(version_str, 8, 12)
   version <- trimws(version)
  return(as.numeric(version))
 }
 
 extract_moca_total <- function(ocr_moca) {
-  total_str <- substr(ocr, gregexpr("TOTAL", ocr)[[1]][[1]], gregexpr("TOTAL", ocr)[[1]][[1]]+10)
+  total_str <- substr(ocr_moca, gregexpr("TOTAL", ocr_moca)[[1]][[1]], gregexpr("TOTAL", ocr_moca)[[1]][[1]]+10)
   total <- substr(total_str, 6, 100)
   total <- trimws(total)
   total <- strsplit(total, "/")
@@ -33,7 +33,8 @@ extract_moca_total <- function(ocr_moca) {
     total <- as.numeric(total[[1]][[1]])
   } else {
     stop("Error in OCR as total denominator 30 expected but not found.")
-}
+  }
+  return(total)
 }
 
 ```
